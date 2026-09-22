@@ -1,27 +1,28 @@
 import React, { useState } from 'react';
-import { ExternalLink, Layers } from 'lucide-react';
+import { ExternalLink, Layers, GitBranch } from 'lucide-react';
 import { projects } from '../data/projects';
 import ProjectModal from './ProjectModal';
 
-const categories = ['ALL', 'MACHINE LEARNING', 'NLP', 'GENERATIVE AI'];
+const categories = ['ALL', 'GENERATIVE AI', 'NLP', 'MACHINE LEARNING'];
 
-// Bullet points from official resume
+// Bullet points from official resume — ordered: Travel Planner (1), Job Recommendation (2), AgroSense (3)
 const resumeProjectDetails = {
   1: [
-    'Performed data cleaning, preprocessing, and exploratory data analysis (EDA) on agricultural and environmental datasets to engineer features and surface actionable patterns for model training.',
-    'Applied feature engineering and handled class-imbalanced data using supervised learning techniques to improve model reliability, generalization, and predictive accuracy.',
-    'Built, trained, and tuned a Random Forest classification model, running validation tests and logging performance metrics to optimize hyperparameters, achieving 90% accuracy.',
-    'Deployed the trained model as a live inference application, integrating the full ML pipeline (preprocessing → prediction → output) into a usable interface.'
+    'Built a multi-agent LLM travel planning workflow using LangGraph and LangChain, with a Groq-hosted LLM as the core reasoning engine to interpret natural-language travel queries and coordinate a multi-step agent pipeline.',
+    'Developed a FastAPI backend exposing a REST API for agent invocation, integrating five real-time external APIs: Weather API (weather), Geoapify (places), OpenRouteService (routing), RapidAPI (railway), and Pexels API (travel images).',
+    'Built an interactive Streamlit frontend communicating with the FastAPI backend, applying structured prompt engineering to produce consistent, personalized itinerary outputs from the LLM.',
+    'Deployed the full-stack application — Streamlit frontend on Streamlit Cloud, FastAPI backend on Render — with all API keys managed securely via environment variables.'
   ],
   2: [
-    'Engineered a content-based recommendation model in Python using NLP techniques (TF-IDF, CountVectorizer) to match user skill profiles against job listings.',
-    'Built and integrated a Streamlit web application to expose the model as a usable, API-like interface, covering data preprocessing and inference end-to-end.',
-    'Deployed the application as a live, publicly accessible tool providing continuous, real-time recommendations.'
+    'Built a content-based NLP recommendation system in Python using TF-IDF vectorization and cosine similarity to match user skill profiles against job descriptions and surface the most relevant opportunities.',
+    'Implemented a full NLP preprocessing pipeline (tokenization, stopword removal, normalization) and applied feature extraction techniques to represent both user profiles and job listings as numerical feature vectors.',
+    'Packaged the end-to-end recommendation pipeline into an interactive Streamlit application and deployed it as a publicly accessible web app on Streamlit Community Cloud.'
   ],
   3: [
-    'Designed and built an AI-powered agent using a Groq-hosted LLM within a modular, agentic architecture to generate personalized itineraries from natural-language queries, applying prompt engineering and Generative AI techniques.',
-    'Developed a FastAPI backend with a documented REST API and a Streamlit frontend, integrating five external data pipelines (OpenWeather, Geoapify, RapidAPI, OpenRouteService, Unsplash) for live weather, points of interest, routing, and imagery.',
-    'Deployed the full-stack application (API + UI) to Render as an end-to-end, publicly accessible microservice, with secure environment-based configuration and live performance monitoring.'
+    'Built a multiclass ML pipeline to predict irrigation requirements (Low / Medium / High) from soil moisture, temperature, wind speed, rainfall, and crop growth stage features, achieving approximately 90% test accuracy.',
+    'Applied SMOTE (Synthetic Minority Oversampling Technique) to address class imbalance and compared multiple ML models — XGBoost and Random Forest — selecting the best performer through held-out evaluation.',
+    'Developed a FastAPI REST API to serve the trained model as a live inference endpoint and built a Jinja2-templated web interface for direct user interaction with the prediction system.',
+    'Deployed the complete end-to-end ML application (preprocessing → model → API → UI) on Render as a publicly accessible agricultural decision support tool.'
   ]
 };
 
@@ -90,7 +91,7 @@ function ProjectCard({ project, onViewDetails }) {
           </div>
 
           {/* Action links */}
-          <div className="flex gap-2 flex-shrink-0">
+          <div className="flex gap-2 flex-shrink-0 flex-wrap">
             <button
               onClick={() => onViewDetails(project)}
               className="flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-none bg-brand-charcoal text-white font-black text-[10px] tracking-widest uppercase hover:bg-brand-charcoal/90 transition-colors cursor-pointer"
@@ -98,17 +99,30 @@ function ProjectCard({ project, onViewDetails }) {
               <Layers size={12} />
               View Architecture
             </button>
-            
+
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-none bg-brand-light-grey text-brand-charcoal border border-black/10 font-black text-[10px] tracking-widest uppercase hover:bg-brand-charcoal hover:text-white transition-colors no-underline select-none cursor-pointer"
+                aria-label={`View ${project.title} source code on GitHub`}
+              >
+                <GitBranch size={12} />
+                GitHub
+              </a>
+            )}
+
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#0077b5] text-white hover:bg-brand-charcoal hover:text-white font-black text-[10px] tracking-widest px-5 py-2.5 rounded-full uppercase border-b-4 border-[#00527c] active:translate-y-[4px] active:border-b-0 transition-all duration-100 shadow-md flex items-center justify-center gap-1.5 no-underline select-none cursor-pointer"
-                aria-label={`Open ${project.title} live preview`}
+                aria-label={`Open ${project.title} live demo`}
               >
                 <ExternalLink size={12} />
-                Live App
+                Live Demo
               </a>
             )}
           </div>

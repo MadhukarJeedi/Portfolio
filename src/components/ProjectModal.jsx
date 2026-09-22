@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, ExternalLink, Cpu, Layers, Globe, Lightbulb, ArrowRight } from 'lucide-react';
+import { X, ExternalLink, GitBranch, Cpu, Layers, Globe, Lightbulb, ArrowRight } from 'lucide-react';
 
 const getDarkAccentText = (colorName) => {
   if (colorName === 'emerald') return '#34d399';
@@ -214,8 +214,8 @@ export default function ProjectModal({ project, onClose }) {
             </div>
           </div>
 
-          {/* Live Demo CTA */}
-          <div className="pt-2 pb-2">
+          {/* CTA Buttons */}
+          <div className="pt-2 pb-2 flex flex-wrap gap-3">
             <a
               href={project.liveUrl}
               target="_blank"
@@ -237,6 +237,31 @@ export default function ProjectModal({ project, onClose }) {
               <ExternalLink size={15} />
               {project.ctaLabel}
             </a>
+
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-none font-bold text-sm transition-all duration-200 no-underline"
+                style={{
+                  background: 'rgba(255,255,255,0.07)',
+                  color: '#e5e7eb',
+                  border: '1px solid rgba(255,255,255,0.12)',
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = 'rgba(255,255,255,0.13)';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = 'rgba(255,255,255,0.07)';
+                  e.currentTarget.style.transform = 'none';
+                }}
+              >
+                <GitBranch size={15} />
+                View on GitHub
+              </a>
+            )}
           </div>
 
         </div>
